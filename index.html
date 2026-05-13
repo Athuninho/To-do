@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trackr | Modern To-Do List</title>
+    <meta name="description" content="A premium, responsive To-Do List application with dark mode, drag-and-drop, and advanced task management.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+    <div class="app-container">
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <i data-lucide="check-circle" class="logo-icon"></i>
+                    <h1>Trackr</h1>
+                </div>
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode">
+                    <i data-lucide="sun" id="sun-icon"></i>
+                    <i data-lucide="moon" id="moon-icon" class="hidden"></i>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Stats Section -->
+            <section class="stats-container" id="stats-container">
+                <div class="stat-card total">
+                    <div class="stat-info">
+                        <span class="stat-label">Total</span>
+                        <span class="stat-value" id="total-tasks">0</span>
+                    </div>
+                    <i data-lucide="list"></i>
+                </div>
+                <div class="stat-card pending">
+                    <div class="stat-info">
+                        <span class="stat-label">Pending</span>
+                        <span class="stat-value" id="pending-tasks">0</span>
+                    </div>
+                    <i data-lucide="clock"></i>
+                </div>
+                <div class="stat-card completed">
+                    <div class="stat-info">
+                        <span class="stat-label">Completed</span>
+                        <span class="stat-value" id="completed-tasks">0</span>
+                    </div>
+                    <i data-lucide="check-square"></i>
+                </div>
+            </section>
+
+            <!-- Search and Filter Section -->
+            <section class="controls-container">
+                <div class="search-box">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search tasks...">
+                </div>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+            </section>
+
+            <!-- Add Task Section -->
+            <section class="add-task-container">
+                <div class="add-task-card">
+                    <div class="input-group">
+                        <input type="text" id="task-input" placeholder="What needs to be done?">
+                        <select id="priority-select" aria-label="Task Priority">
+                            <option value="low">Low Priority</option>
+                            <option value="medium" selected>Medium Priority</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                        <input type="date" id="due-date-input" aria-label="Due Date">
+                        <button id="add-task-btn" class="primary-btn">
+                            <i data-lucide="plus"></i>
+                            <span>Add Task</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Task List Section -->
+            <section class="task-list-container">
+                <div id="empty-state" class="empty-state">
+                    <i data-lucide="clipboard-list" class="empty-icon"></i>
+                    <p>No tasks found. Start by adding one!</p>
+                </div>
+                <ul id="task-list" class="task-list">
+                    <!-- Tasks will be injected here -->
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h2>Edit Task</h2>
+                <button class="close-modal icon-btn"><i data-lucide="x"></i></button>
+            </header>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="edit-task-input">Task Description</label>
+                    <input type="text" id="edit-task-input">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-priority-select">Priority</label>
+                        <select id="edit-priority-select">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-due-date-input">Due Date</label>
+                        <input type="date" id="edit-due-date-input">
+                    </div>
+                </div>
+            </div>
+            <footer class="modal-footer">
+                <button class="secondary-btn close-modal">Cancel</button>
+                <button id="save-edit-btn" class="primary-btn">Save Changes</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Modal -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content small">
+            <header class="modal-header">
+                <h2>Delete Task</h2>
+                <button class="close-modal icon-btn"><i data-lucide="x"></i></button>
+            </header>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this task? This action cannot be undone.</p>
+            </div>
+            <footer class="modal-footer">
+                <button class="secondary-btn close-modal">Cancel</button>
+                <button id="confirm-delete-btn" class="danger-btn">Delete</button>
+            </footer>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
